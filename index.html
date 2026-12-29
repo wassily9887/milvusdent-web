@@ -424,10 +424,10 @@ new MutationObserver(sync).observe(m,{attributes:true,subtree:true,attributeFilt
 <script>
 /* 3D zub v pozadí úvodu */
 (()=>{const cv=document.getElementById('tooth');if(!cv||!window.WebGLRenderingContext)return;
-const go=()=>{const T=THREE,R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+const go=()=>{const T=THREE,R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
  const S=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,100);cam.position.set(0,0,9);
  // štúdiové prostredie pre lesk skloviny
- {const c=document.createElement('canvas');c.width=16;c.height=256;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#ffffff');g.addColorStop(.45,'#cfd8cc');g.addColorStop(.55,'#3c5a2e');g.addColorStop(1,'#0b0f0a');x.fillStyle=g;x.fillRect(0,0,16,256);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;
+ {const c=document.createElement('canvas');c.width=16;c.height=256;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#ffffff');g.addColorStop(.45,'#cfd8cc');g.addColorStop(.55,'#5a6158');g.addColorStop(1,'#0b0f0a');x.fillStyle=g;x.fillRect(0,0,16,256);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;
   const es=new T.Scene();es.add(new T.Mesh(new T.SphereGeometry(10,32,16),new T.MeshBasicMaterial({map:t,side:T.BackSide})));const pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(es).texture;pm.dispose()}
  const dark=()=>document.documentElement.classList.contains('dk');const mat=new T.MeshPhysicalMaterial({color:0xf4efe4,roughness:.26,clearcoat:1,clearcoatRoughness:.12,envMapIntensity:1.1});
  const G=new T.Group();S.add(G);
@@ -441,17 +441,21 @@ const go=()=>{const T=THREE,R=new T.WebGLRenderer({canvas:cv,antialias:true,alph
  {const pr=[[.47,.1],[.5,-.2],[.46,-.6],[.38,-1.05],[.27,-1.45],[.15,-1.75],[.05,-1.86],[0,-1.88]].map(q=>new T.Vector2(q[0],q[1]));
   [[-1,.13],[1,-.15]].forEach(([sd,rz])=>{const g=new T.LatheGeometry(new T.SplineCurve(pr).getPoints(40),64);g.scale(1,1,.86);const m=new T.Mesh(g,mat);m.position.set(sd*.46,-.25,0);m.rotation.z=rz*-sd*-1;m.rotation.z=sd*.16;G.add(m)})}
  G.scale.setScalar(1.25);
+ // skutočný model stoličky (symetrizovaný): nahradí zjednodušený tvar
+ fetch('tooth.bin').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>{const h=new Uint32Array(b,0,2),nv=h[0],ni=h[1],q=new Int16Array(b,8,nv*3),ix=new Uint16Array(b,8+nv*6,ni),pos=new Float32Array(nv*3);for(let i=0;i<pos.length;i++)pos[i]=q[i]/32767*1.2;
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setIndex(new T.BufferAttribute(ix,1));g.computeVertexNormals();
+  while(G.children.length)G.remove(G.children[0]);const m=new T.Mesh(g,mat);G.add(m);G.scale.setScalar(1.12)}).catch(()=>{});
  S.add(new T.HemisphereLight(0xffffff,0x223018,.5));
  const key=new T.DirectionalLight(0xfff3e2,2.2);key.position.set(3,4,5);S.add(key);
- const rim=new T.DirectionalLight(0x6fcf3f,3.2);rim.position.set(-4,1.5,-4);S.add(rim);
- const rim2=new T.DirectionalLight(0x9be36a,1.6);rim2.position.set(4,-2,-3);S.add(rim2);
+ const rim=new T.DirectionalLight(0xeaf7e2,2.4);rim.position.set(-4,1.5,-4);S.add(rim);
+ const rim2=new T.DirectionalLight(0xd8f0c8,1.1);rim2.position.set(4,-2,-3);S.add(rim2);
  let W=0,H=0,mx=0,my=0,vis=true,t0=performance.now();const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(w==W&&h==H)return;W=w;H=h;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w<700?11.5:9;cam.updateProjectionMatrix()};
  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
  new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
  const loop=n=>{requestAnimationFrame(loop);if(!vis)return;size();const t=(n-t0)/1000,sc=scrollY/innerHeight;
   G.rotation.y=(red?.6:t*.32)+sc*1.6+mx*.5;G.rotation.x=.22+(red?0:Math.sin(t*.5)*.12)+my*.25;G.rotation.z=red?0:Math.sin(t*.37)*.06;G.position.y=1.05+(red?0:Math.sin(t*.8)*.12)+sc*1.4;
-  mat.color.setHex(dark()?0xf4efe4:0xc9d6c2);R.render(S,cam)};
+  mat.color.setHex(dark()?0xf6f3ec:0xd7dcd4);R.render(S,cam)};
  requestAnimationFrame(loop);setTimeout(()=>cv.classList.add('on'),120)};
 const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';sc.onload=go;document.head.appendChild(sc)})();
 </script>
