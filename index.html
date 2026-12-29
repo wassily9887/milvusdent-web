@@ -82,7 +82,7 @@ section{padding:clamp(72px,10vw,140px) var(--pad)}.in{max-width:1080px;margin-in
 </header>
 
 <style>
-#uvod{padding-bottom:0;text-align:center;position:relative;overflow:hidden}
+#uvod{padding-bottom:0;text-align:center;position:relative;overflow:hidden;isolation:isolate}#tooth{position:absolute;left:50%;top:0;width:min(1400px,100%);height:min(860px,100%);transform:translateX(-50%);z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.6s ease}#tooth.on{opacity:.55}.dk #tooth.on{opacity:.34}@media(max-width:700px){#tooth.on{opacity:.4}.dk #tooth.on{opacity:.28}}
 #uvod::before{content:"";position:absolute;width:900px;height:900px;left:50%;top:-420px;margin-left:-450px;border-radius:50%;background:radial-gradient(circle,rgba(95,174,54,.22),rgba(95,174,54,0) 62%);animation:glow 14s ease-in-out infinite alternate;pointer-events:none;z-index:-1}
 @keyframes glow{0%{transform:translate(-160px,0) scale(1)}100%{transform:translate(160px,60px) scale(1.15)}}
 #uvod h1 span{animation:hr 1s cubic-bezier(.2,.8,.2,1) both}#uvod h1 span+span{animation-delay:.15s}@keyframes hr{from{opacity:0;transform:translateY(.35em)}}
@@ -97,6 +97,7 @@ section{padding:clamp(72px,10vw,140px) var(--pad)}.in{max-width:1080px;margin-in
 @media(max-width:700px){.hpic{aspect-ratio:4/3}.facts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}.facts li:nth-child(3){border:0}}
 </style>
 <section id="uvod">
+  <canvas id="tooth" aria-hidden="true"></canvas>
   <h1><span data-i="h1a">Zdravý úsmev.</span><span data-i="h1b" style="color:inherit">Bez strachu.</span></h1>
   <p class="sub" style="margin-inline:auto" data-i="hp">Prehliadky, hygiena, výplne, korunky, implantáty a chirurgia. Štyri ambulancie na juhu stredného Slovenska.</p>
   <div class="acts"><a class="pill" href="https://www.milvusdent.sk/rezervacia/" data-i="book2">Objednať sa online</a><a class="more" href="#cennik" data-i="seeP">Pozrieť cenník</a></div>
@@ -420,5 +421,39 @@ m.addEventListener('keydown',e=>{const it=[...m.children],i=it.indexOf(document.
 new MutationObserver(sync).observe(m,{attributes:true,subtree:true,attributeFilter:['aria-pressed']});sync()}
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>
+/* 3D zub v pozadí úvodu */
+(()=>{const cv=document.getElementById('tooth');if(!cv||!window.WebGLRenderingContext)return;
+const go=()=>{const T=THREE,R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+ const S=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,100);cam.position.set(0,0,9);
+ // štúdiové prostredie pre lesk skloviny
+ {const c=document.createElement('canvas');c.width=16;c.height=256;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#ffffff');g.addColorStop(.45,'#cfd8cc');g.addColorStop(.55,'#3c5a2e');g.addColorStop(1,'#0b0f0a');x.fillStyle=g;x.fillRect(0,0,16,256);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;
+  const es=new T.Scene();es.add(new T.Mesh(new T.SphereGeometry(10,32,16),new T.MeshBasicMaterial({map:t,side:T.BackSide})));const pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(es).texture;pm.dispose()}
+ const dark=()=>document.documentElement.classList.contains('dk');const mat=new T.MeshPhysicalMaterial({color:0xf4efe4,roughness:.26,clearcoat:1,clearcoatRoughness:.12,envMapIntensity:1.1});
+ const G=new T.Group();S.add(G);
+ // korunka: deformovaná guľa so štyrmi hrbolčekmi a fisúrou
+ {const g=new T.SphereGeometry(1,160,110),p=g.attributes.position,v=new T.Vector3();
+  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const rho=Math.hypot(v.x,v.z),th=Math.atan2(v.z,v.x);let x=v.x,z=v.z,y;
+   if(v.y>=0){const cus=Math.pow(Math.max(0,.5+.5*Math.cos(2*th+.4)),1.6)*Math.pow(rho,1.4)*.22,val=-.16*Math.pow(1-rho,2)-.05*Math.pow(Math.max(0,Math.cos(th*2-1.17)),8)*(1-rho);y=.42+v.y*.5+cus+val;x*=1.08;z*=.96}
+   else{const t=-v.y,n=1-.26*t*t;y=.42-t*1.0;x*=1.08*n;z*=.96*n}
+   p.setXYZ(i,x,y,z)}g.computeVertexNormals();G.add(new T.Mesh(g,mat))}
+ // korene
+ {const pr=[[.47,.1],[.5,-.2],[.46,-.6],[.38,-1.05],[.27,-1.45],[.15,-1.75],[.05,-1.86],[0,-1.88]].map(q=>new T.Vector2(q[0],q[1]));
+  [[-1,.13],[1,-.15]].forEach(([sd,rz])=>{const g=new T.LatheGeometry(new T.SplineCurve(pr).getPoints(40),64);g.scale(1,1,.86);const m=new T.Mesh(g,mat);m.position.set(sd*.46,-.25,0);m.rotation.z=rz*-sd*-1;m.rotation.z=sd*.16;G.add(m)})}
+ G.scale.setScalar(1.25);
+ S.add(new T.HemisphereLight(0xffffff,0x223018,.5));
+ const key=new T.DirectionalLight(0xfff3e2,2.2);key.position.set(3,4,5);S.add(key);
+ const rim=new T.DirectionalLight(0x6fcf3f,3.2);rim.position.set(-4,1.5,-4);S.add(rim);
+ const rim2=new T.DirectionalLight(0x9be36a,1.6);rim2.position.set(4,-2,-3);S.add(rim2);
+ let W=0,H=0,mx=0,my=0,vis=true,t0=performance.now();const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(w==W&&h==H)return;W=w;H=h;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w<700?11.5:9;cam.updateProjectionMatrix()};
+ addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+ new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+ const loop=n=>{requestAnimationFrame(loop);if(!vis)return;size();const t=(n-t0)/1000,sc=scrollY/innerHeight;
+  G.rotation.y=(red?.6:t*.32)+sc*1.6+mx*.5;G.rotation.x=.22+(red?0:Math.sin(t*.5)*.12)+my*.25;G.rotation.z=red?0:Math.sin(t*.37)*.06;G.position.y=1.05+(red?0:Math.sin(t*.8)*.12)+sc*1.4;
+  mat.color.setHex(dark()?0xf4efe4:0xc9d6c2);R.render(S,cam)};
+ requestAnimationFrame(loop);setTimeout(()=>cv.classList.add('on'),120)};
+const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';sc.onload=go;document.head.appendChild(sc)})();
+</script>
 </body>
 </html>
