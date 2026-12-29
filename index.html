@@ -49,6 +49,11 @@ section{padding:clamp(72px,10vw,140px) var(--pad)}.in{max-width:1080px;margin-in
 .pill{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border-radius:999px;background:var(--green);color:var(--on);font-weight:500;text-decoration:none!important;border:0;cursor:pointer}.pill:hover{background:#539d2d}
 .more{display:inline-flex;align-items:center;min-height:44px;font-weight:500}.more::after{content:"›";margin-left:6px;font-size:1.15em}
 .acts{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;justify-content:center;margin-top:28px}
+
+.ic{width:28px;height:28px;flex:none}
+.bub{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:light-dark(#eaf5e3,#1d2a17);color:var(--link);transition:transform .35s cubic-bezier(.2,.8,.2,1)}.bub .ic{width:30px;height:30px}
+.ani [data-draw] .ic path{stroke-dasharray:1;stroke-dashoffset:1}.ani [data-draw].in .ic path{stroke-dashoffset:0;transition:stroke-dashoffset 1.3s cubic-bezier(.4,0,.2,1) var(--d,0s)}
+.ani [data-rise]{transform:translateY(28px);transition:transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0s)}.ani [data-rise].in{transform:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -75,11 +80,17 @@ section{padding:clamp(72px,10vw,140px) var(--pad)}.in{max-width:1080px;margin-in
 </header>
 
 <style>
-#uvod{padding-bottom:0;text-align:center}
+#uvod{padding-bottom:0;text-align:center;position:relative;overflow:hidden}
+#uvod::before{content:"";position:absolute;width:900px;height:900px;left:50%;top:-420px;margin-left:-450px;border-radius:50%;background:radial-gradient(circle,rgba(95,174,54,.22),rgba(95,174,54,0) 62%);animation:glow 14s ease-in-out infinite alternate;pointer-events:none;z-index:-1}
+@keyframes glow{0%{transform:translate(-160px,0) scale(1)}100%{transform:translate(160px,60px) scale(1.15)}}
+#uvod h1 span{animation:hr 1s cubic-bezier(.2,.8,.2,1) both}#uvod h1 span+span{animation-delay:.15s}@keyframes hr{from{opacity:0;transform:translateY(.35em)}}
+.hpic{position:relative}.chip{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:18px;background:light-dark(#ffffffe6,#1c1c1ee6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px #0002;font-size:14px;text-align:left;line-height:1.3;animation:fl 5s ease-in-out infinite}.chip b{display:block;font-size:16px}.chip .bub{width:40px;height:40px;border-radius:12px}.chip .ic{width:22px;height:22px}
+.chip.a{left:4%;bottom:10%}.chip.b{right:4%;top:10%;animation-delay:-2.5s}@keyframes fl{50%{transform:translateY(-10px)}}
+@media(max-width:600px){.chip{font-size:12px;padding:7px 12px 7px 7px}.chip b{font-size:14px}.chip.b{display:none}}
 #uvod h1{font-size:clamp(46px,7.4vw,96px);line-height:1.02;font-weight:700;letter-spacing:-.04em;text-wrap:balance}
 #uvod h1 span{display:block;color:var(--green)}
 .hpic{margin:clamp(40px,6vw,72px) auto 0;max-width:1240px;border-radius:clamp(18px,2.4vw,32px);overflow:hidden;aspect-ratio:16/8}.hpic img{height:100%;object-fit:cover;object-position:50% 40%}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1080px;margin:clamp(36px,5vw,60px) auto 0;text-align:center}.facts li{padding:8px 12px;border-left:1px solid var(--line)}.facts li:first-child{border:0}.facts b{display:block;font-size:clamp(26px,3vw,40px);font-weight:700;letter-spacing:-.03em}.facts span{color:var(--mute);font-size:15px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1080px;margin:clamp(36px,5vw,60px) auto 0;text-align:center}.facts li{padding:8px 12px;border-left:1px solid var(--line)}.facts li:first-child{border:0}.facts li{display:flex;flex-direction:column;align-items:center;gap:8px}.facts .bub{width:48px;height:48px;border-radius:14px}.facts b{display:block;font-size:clamp(26px,3vw,40px);font-weight:700;letter-spacing:-.03em}.facts span{color:var(--mute);font-size:15px}
 .qc{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}.qc a{display:inline-flex;align-items:center;min-height:34px;padding:5px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:500;text-decoration:none}.qc a:hover{border-color:var(--link);color:var(--link)}
 @media(max-width:700px){.hpic{aspect-ratio:4/3}.facts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}.facts li:nth-child(3){border:0}}
 </style>
@@ -88,12 +99,12 @@ section{padding:clamp(72px,10vw,140px) var(--pad)}.in{max-width:1080px;margin-in
   <p class="sub" style="margin-inline:auto" data-i="hp">Prehliadky, hygiena, výplne, korunky, implantáty a chirurgia. Štyri ambulancie na juhu stredného Slovenska.</p>
   <div class="acts"><a class="pill" href="https://www.milvusdent.sk/rezervacia/" data-i="book2">Objednať sa online</a><a class="more" href="#cennik" data-i="seeP">Pozrieť cenník</a></div>
   <nav class="qc" id="qc" aria-label="Ambulancie"><a href="#ambulancie" data-c="0">Veľký Krtíš</a><a href="#ambulancie" data-c="1">Balog nad Ipľom</a><a href="#ambulancie" data-c="2">Dudince</a><a href="#ambulancie" data-c="3">Krupina</a></nav>
-  <div class="hpic"><img src="img/konzultacia.jpg" width="1020" height="678" alt="Lekárka ukazuje pacientovi digitálny sken jeho zubov" data-a="a1"></div>
+  <div class="hpic"><div class="chip a"><span class="bub"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M12 2l9 5v10l-9 5-9-5V7z"/><path pathLength="1" d="M3 7l9 5 9-5"/><path pathLength="1" d="M12 12v10"/></svg></span><span><b>CBCT · 3Shape</b><span data-i="chA">3D diagnostika na mieste</span></span></div><div class="chip b"><span class="bub"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M12 21s7-6.3 7-11.5A7 7 0 0 0 5 9.5C5 14.7 12 21 12 21Z"/><path pathLength="1" d="M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg></span><span><b data-i="chB">4 ambulancie</b><span data-i="chB2">Veľký Krtíš · Balog · Dudince · Krupina</span></span></div><img src="img/konzultacia.jpg" width="1020" height="678" alt="Lekárka ukazuje pacientovi digitálny sken jeho zubov" data-a="a1"></div>
   <ul class="facts">
-    <li><b>4</b><span data-i="f1">ambulancie</span></li>
-    <li><b data-i="f2b">7 dní</b><span data-i="f2">v týždni vo Veľkom Krtíši</span></li>
-    <li><b>CBCT</b><span data-i="f3">3D röntgen na mieste</span></li>
-    <li><b data-i="f4b">Splátky</b><span data-i="f4">možnosť platby</span></li>
+    <li data-draw><span class="bub"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M12 21s7-6.3 7-11.5A7 7 0 0 0 5 9.5C5 14.7 12 21 12 21Z"/><path pathLength="1" d="M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg></span><b>4</b><span data-i="f1">ambulancie</span></li>
+    <li data-draw><span class="bub"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M4 6h16v15H4z"/><path pathLength="1" d="M4 10h16"/><path pathLength="1" d="M8 3v4M16 3v4"/><path pathLength="1" d="M8 14h2M12 14h2M16 14h.01M8 17.5h2M12 17.5h2"/></svg></span><b data-i="f2b">7 dní</b><span data-i="f2">v týždni vo Veľkom Krtíši</span></li>
+    <li data-draw><span class="bub"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M12 2l9 5v10l-9 5-9-5V7z"/><path pathLength="1" d="M3 7l9 5 9-5"/><path pathLength="1" d="M12 12v10"/></svg></span><b>CBCT</b><span data-i="f3">3D röntgen na mieste</span></li>
+    <li data-draw><span class="bub"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M3 6h18v12H3z"/><path pathLength="1" d="M3 10h18"/><path pathLength="1" d="M7 15h4"/></svg></span><b data-i="f4b">Splátky</b><span data-i="f4">možnosť platby</span></li>
   </ul>
 </section>
 
@@ -101,7 +112,7 @@ section{padding:clamp(72px,10vw,140px) var(--pad)}.in{max-width:1080px;margin-in
 .tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;margin-top:clamp(40px,5vw,64px)}
 .tile{background:var(--card);border-radius:28px;padding:34px 32px;display:flex;flex-direction:column;gap:10px;grid-column:span 2;overflow:hidden;position:relative}
 .tile.big{grid-column:span 3;padding:0}.tile.big>div{padding:34px 32px 0}.tile.big img{margin-top:auto;aspect-ratio:16/10;object-fit:cover}
-.tile h3{font-size:26px;font-weight:700;letter-spacing:-.025em}.tile p{color:var(--mute)}.tile .pr{margin-top:auto;padding-top:14px;font-weight:600;font-size:17px}.tile .pr small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.tile{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}.tile:hover{transform:translateY(-4px);box-shadow:0 18px 40px #0000001a}.tile:hover .bub{transform:scale(1.08) rotate(-4deg)}.tile .bub{margin-bottom:10px}.tile h3{font-size:26px;font-weight:700;letter-spacing:-.025em}.tile p{color:var(--mute)}.tile .pr{margin-top:auto;padding-top:14px;font-weight:600;font-size:17px}.tile .pr small{display:block;font-weight:400;color:var(--mute);font-size:14px}
 .tile:last-child{grid-column:1/-1}
 @media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile:last-child{grid-column:auto}.tile,.tile.big{grid-column:span 1}.tile.big{grid-column:span 2}}
 @media(max-width:560px){.tiles{grid-template-columns:minmax(0,1fr)}.tile.big{grid-column:auto}}
@@ -134,17 +145,17 @@ section{padding:clamp(72px,10vw,140px) var(--pad)}.in{max-width:1080px;margin-in
 #tech{background:#000;color:#f5f5f7}#tech .sub{color:#a1a1a6}
 .tg2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,90px);align-items:center;margin-top:clamp(40px,5vw,64px)}
 .tg2 img{border-radius:28px;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
-.tg2 dl div{padding:24px 0;border-top:1px solid #333}.tg2 dt{font-size:24px;font-weight:600;letter-spacing:-.02em}.tg2 dd{color:#a1a1a6;margin-top:6px}.tg2 dd b{color:#8ad65e;font-weight:600}
+.tg2 dl div{padding:24px 0 24px 64px;border-top:1px solid #333;position:relative}.tg2 dl .bub{position:absolute;left:0;top:24px;width:46px;height:46px;border-radius:13px;background:#1d2a17;color:#8ad65e}.tg2 dl .ic{width:24px;height:24px}.tg2 dt{font-size:24px;font-weight:600;letter-spacing:-.02em}.tg2 dd{color:#a1a1a6;margin-top:6px}.tg2 dd b{color:#8ad65e;font-weight:600}
 @media(max-width:760px){.tg2{grid-template-columns:minmax(0,1fr)}.tg2 img{aspect-ratio:1}}
 </style>
 <section id="tech"><div class="in">
   <div class="c"><h2 data-i="tH">Moderné vybavenie. Presnejšia liečba.</h2><p class="sub" data-i="tP">Diagnostiku aj ošetrenie robíme priamo v ambulancii.</p></div>
   <div class="tg2"><img src="img/ct.jpg" width="527" height="796" loading="lazy" alt="Snímkovanie pacientky na CT prístroji" data-a="a6">
   <dl>
-    <div><dt data-i="t1">3D röntgen CBCT</dt><dd><span data-i="t1p">Zuby a kosť v troch rozmeroch, pre presnú diagnózu a plán liečby.</span> <b data-e="60"></b></dd></div>
-    <div><dt data-i="t2">Digitálny odtlačok 3Shape</dt><dd><span data-i="t2p">Bez odtlačkovej hmoty. Výsledok vidíte hneď na obrazovke.</span> <b data-e="60"></b></dd></div>
-    <div><dt data-i="t3">Diódový laser Woodpecker</dt><dd data-i="t3p">Pri ošetrení mäkkých tkanív, ďasien a zápalov okolo implantátov. Menej krvácania a rýchlejšie hojenie.</dd></div>
-    <div><dt data-i="t4">Odstraňovanie kameňa s ohrevom vody</dt><dd data-i="t4p">Ultrazvuk a pieskovanie s predhriatou vodou, šetrnejšie k citlivým zubom.</dd></div>
+    <div data-draw><span class="bub"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M12 2l9 5v10l-9 5-9-5V7z"/><path pathLength="1" d="M3 7l9 5 9-5"/><path pathLength="1" d="M12 12v10"/></svg></span><dt data-i="t1">3D röntgen CBCT</dt><dd><span data-i="t1p">Zuby a kosť v troch rozmeroch, pre presnú diagnózu a plán liečby.</span> <b data-e="60"></b></dd></div>
+    <div data-draw><span class="bub"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M4 8V5a1 1 0 0 1 1-1h3"/><path pathLength="1" d="M16 4h3a1 1 0 0 1 1 1v3"/><path pathLength="1" d="M20 16v3a1 1 0 0 1-1 1h-3"/><path pathLength="1" d="M8 20H5a1 1 0 0 1-1-1v-3"/><path pathLength="1" d="M6 12h12"/></svg></span><dt data-i="t2">Digitálny odtlačok 3Shape</dt><dd><span data-i="t2p">Bez odtlačkovej hmoty. Výsledok vidíte hneď na obrazovke.</span> <b data-e="60"></b></dd></div>
+    <div data-draw><span class="bub"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M4 20l8-8"/><path pathLength="1" d="M14 10l2-2"/><path pathLength="1" d="M18 6l3-3"/><path pathLength="1" d="M15 3l.8 2"/><path pathLength="1" d="M21 9l-2-.8"/><path pathLength="1" d="M19 1.5l.3 2"/></svg></span><dt data-i="t3">Diódový laser Woodpecker</dt><dd data-i="t3p">Pri ošetrení mäkkých tkanív, ďasien a zápalov okolo implantátov. Menej krvácania a rýchlejšie hojenie.</dd></div>
+    <div data-draw><span class="bub"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/><path pathLength="1" d="M9 15a3 3 0 0 0 3 3"/></svg></span><dt data-i="t4">Odstraňovanie kameňa s ohrevom vody</dt><dd data-i="t4p">Ultrazvuk a pieskovanie s predhriatou vodou, šetrnejšie k citlivým zubom.</dd></div>
   </dl></div>
 </div></section>
 
@@ -153,7 +164,7 @@ section{padding:clamp(72px,10vw,140px) var(--pad)}.in{max-width:1080px;margin-in
 .rail>li{flex:0 0 min(340px,82vw);scroll-snap-align:center;background:var(--card);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
 .cl img{aspect-ratio:4/3;object-fit:cover}.cl li>div{padding:24px 26px 26px;display:flex;flex-direction:column;gap:4px;flex:1}.cl h3{font-size:24px;font-weight:700}.cl p{color:var(--mute)}
 .cl table{width:100%;border-collapse:collapse;margin:12px 0 8px;font-size:15px}.cl td{padding:8px 0;border-top:1px solid var(--line)}.cl td+td{text-align:right;font-variant-numeric:tabular-nums}.cl .now td{font-weight:600;color:var(--link)}
-.cl a{margin-top:auto}.ctl{display:flex;justify-content:flex-end;gap:10px;max-width:1240px;margin:8px auto 0}.ctl button{width:44px;height:44px;border-radius:50%;border:0;background:light-dark(#e8e8ed,#2c2c2e);cursor:pointer;font-size:20px}.ctl button:hover{background:light-dark(#dcdce1,#3a3a3c)}
+.cl a{margin-top:auto}.cl li{position:relative}.op{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--mute);background:var(--alt);border-radius:999px;padding:4px 11px 4px 9px;margin-bottom:8px}.op::before{content:"";width:8px;height:8px;border-radius:50%;background:#b0b0b5}.op.on{color:var(--link)}.op.on::before{background:#34c759;box-shadow:0 0 0 0 #34c75988;animation:pl 2s infinite}@keyframes pl{70%{box-shadow:0 0 0 8px #34c75900}100%{box-shadow:0 0 0 0 #34c75900}}.ctl{display:flex;justify-content:flex-end;gap:10px;max-width:1240px;margin:8px auto 0}.ctl button{width:44px;height:44px;border-radius:50%;border:0;background:light-dark(#e8e8ed,#2c2c2e);cursor:pointer;font-size:20px}.ctl button:hover{background:light-dark(#dcdce1,#3a3a3c)}
 .note{color:var(--mute);font-size:14px;text-align:center;margin-top:18px}
 </style>
 <section class="alt" id="ambulancie"><div class="wide">
@@ -166,7 +177,7 @@ section{padding:clamp(72px,10vw,140px) var(--pad)}.in{max-width:1080px;margin-in
 <style>
 .ph{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:end;margin-top:clamp(36px,4vw,56px)}
 .sr{position:relative;flex:1 1 300px;max-width:420px}.sr input{width:100%;height:48px;padding:0 18px 0 44px;border-radius:12px;border:0;background:var(--alt);font-size:17px}.sr::before{content:"";position:absolute;left:16px;top:16px;width:12px;height:12px;border:2px solid var(--mute);border-radius:50%}.sr::after{content:"";position:absolute;left:29px;top:29px;width:6px;height:2px;background:var(--mute);transform:rotate(45deg)}
-.seg{display:flex;flex-wrap:wrap;gap:6px;background:var(--alt);border-radius:14px;padding:5px}.seg button{border:0;background:none;border-radius:10px;min-height:38px;padding:6px 13px;font-size:14px;cursor:pointer;color:var(--mute);font-weight:500}.seg [aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px #0002}
+.seg{display:flex;flex-wrap:wrap;gap:6px;background:var(--alt);border-radius:14px;padding:5px}.seg .ti{width:17px;height:17px;margin-right:6px;vertical-align:-3px}.seg button{border:0;background:none;border-radius:10px;min-height:38px;padding:6px 13px;font-size:14px;cursor:pointer;color:var(--mute);font-weight:500}.seg [aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px #0002}
 .plw{margin-top:20px;border-radius:24px;border:1px solid var(--line);overflow:hidden}
 #pl{width:100%;border-collapse:collapse}#pl th{font-weight:500;font-size:13px;color:var(--mute);text-align:right;padding:14px 22px 10px 8px;width:140px;line-height:1.3;background:var(--alt)}#pl th:first-child{text-align:left;padding-left:22px;width:auto}
 #pl td{border-top:1px solid var(--line);padding:13px 22px 13px 8px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}#pl td:first-child{text-align:left;white-space:normal;padding-left:22px}#pl td:nth-child(2){font-weight:600}#pl .g td{font-weight:700;font-size:19px;padding-top:26px;letter-spacing:-.02em}#pl tr[hidden]{display:none}
@@ -180,7 +191,7 @@ section{padding:clamp(72px,10vw,140px) var(--pad)}.in{max-width:1080px;margin-in
 </div></section>
 
 <style>
-.rv>li{padding:32px 30px;gap:18px;justify-content:space-between}.rv blockquote{font-size:19px;line-height:1.4;font-weight:500;letter-spacing:-.016em}.rv p{color:var(--mute);font-size:15px}.rv .st{color:var(--green);letter-spacing:2px;font-size:15px}
+.rv>li{padding:32px 30px;gap:18px;justify-content:space-between}.rv .q{width:44px;height:44px;border-radius:13px}.rv blockquote{font-size:19px;line-height:1.4;font-weight:500;letter-spacing:-.016em}.rv p{color:var(--mute);font-size:15px}.rv .st{color:var(--green);letter-spacing:2px;font-size:15px}
 </style>
 <section class="alt" id="recenzie"><div class="wide">
   <div class="c"><h2 data-i="rH">Čo hovoria pacienti.</h2><p class="sub" id="rP" data-i="rP">Skutočné hodnotenia z našich ambulancií.</p></div>
@@ -188,7 +199,7 @@ section{padding:clamp(72px,10vw,140px) var(--pad)}.in{max-width:1080px;margin-in
 </div></section>
 
 <style>
-.faq{margin-top:clamp(36px,4vw,56px)}.faq h3{font-size:15px;color:var(--mute);font-weight:500;margin:28px 0 4px}
+.faq{margin-top:clamp(36px,4vw,56px)}.faq h3{display:flex;align-items:center;gap:12px;font-size:17px;color:var(--ink);font-weight:600;margin:34px 0 6px}.faq h3 .bub{width:40px;height:40px;border-radius:12px}.faq h3 .ic{width:22px;height:22px}
 .faq details{border-bottom:1px solid var(--line)}.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font-size:19px;font-weight:600;letter-spacing:-.016em}.faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";font-weight:300;font-size:28px;line-height:.8;color:var(--mute);transition:transform .2s}.faq details[open] summary::after{transform:rotate(45deg)}.faq details p{padding:0 40px 22px 0;color:var(--mute)}
 </style>
@@ -210,6 +221,7 @@ section{padding:clamp(72px,10vw,140px) var(--pad)}.in{max-width:1080px;margin-in
 
 <style>
 #kontakt{text-align:center}
+.ring{display:inline-grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--green);color:#fff;margin-top:26px;animation:rg 4s ease-in-out infinite}.ring .ic,.ring svg{width:34px;height:34px}@keyframes rg{0%,82%,100%{transform:none}85%,91%{transform:rotate(-14deg)}88%,94%{transform:rotate(14deg)}}
 .tel{display:inline-block;font-size:clamp(44px,8vw,104px);font-weight:700;letter-spacing:-.045em;line-height:1;margin-top:20px;color:var(--ink);white-space:nowrap}.tel:hover{color:var(--link);text-decoration:none}
 .fm{max-width:640px;margin:clamp(48px,6vw,80px) auto 0;background:var(--alt);border-radius:28px;padding:clamp(26px,4vw,44px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:left}
 .fm h3{grid-column:1/-1;font-size:26px;font-weight:700}.fm>p{grid-column:1/-1;color:var(--mute);margin-top:-6px}
@@ -219,7 +231,7 @@ section{padding:clamp(72px,10vw,140px) var(--pad)}.in{max-width:1080px;margin-in
 </style>
 <section id="kontakt"><div class="in">
   <h2 data-i="kH">Zavolajte. Alebo sa objednajte online.</h2>
-  <a class="tel" href="tel:+421907177175">0907 177 175</a>
+  <span class="ring" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><br><a class="tel" href="tel:+421907177175">0907 177 175</a>
   <p class="sub" style="margin-inline:auto" data-i="kP">Telefón dvíhame v pracovné dni od 8:00 do 17:00.</p>
   <div class="acts"><a class="pill" href="https://www.milvusdent.sk/rezervacia/" data-i="book2">Objednať sa online</a><a class="more" href="mailto:info@milvusdent.sk">info@milvusdent.sk</a></div>
   <form class="fm" id="fm">
@@ -256,6 +268,7 @@ footer .in{max-width:1080px;display:grid;grid-template-columns:repeat(4,minmax(0
 {
 // Preklady: kľúč → [magyar, deutsch, english]. Slovenský text je priamo v HTML.
 const T={
+chA:['3D diagnosztika helyben','3D-Diagnostik vor Ort','3D diagnostics on site'],chB:['4 rendelő','4 Praxen','4 clinics'],chB2:['Nagykürtös · Ipolybalog · Gyűgy · Korpona','Veľký Krtíš · Balog · Dudince · Krupina','Veľký Krtíš · Balog · Dudince · Krupina'],
 n1:['Szolgáltatások','Leistungen','Services'],n2:['Eredmények','Ergebnisse','Results'],n3:['Rendelők','Praxen','Clinics'],n4:['Árak','Preise','Prices'],n5:['Kérdések','Fragen','FAQ'],n6:['Blog','Blog','Blog'],n7:['Kapcsolat','Kontakt','Contact'],
 book:['Időpont','Termin','Book'],book2:['Online időpontfoglalás','Termin online buchen','Book online'],call:['Hívás','Anrufen','Call'],seeP:['Árlista','Zur Preisliste','See prices'],
 h1a:['Egészséges mosoly.','Gesundes Lächeln.','A healthy smile.'],h1b:['Félelem nélkül.','Ohne Angst.','Without the fear.'],
@@ -282,7 +295,7 @@ mOk:['Megnyitottunk egy e-mailt a kitöltött adatokkal, csak el kell küldenie.
 o1:['Kapcsolat','Kontakt','Contact'],o2:['Információk','Informationen','Information'],o3:['Adatvédelem','Datenschutz','Privacy'],o4:['Sütik','Cookies','Cookies'],o5:['Ügyfélpanel','Kundenbereich','Patient portal'],o6:['Díj','Auszeichnung','Award'],o7:['Az ORLY verseny győztese, fogászati rangsor','Gewinner des ORLY-Wettbewerbs, Zahnarzt-Ranking','Winner of the ORLY dental clinic ranking'],
 a1:['Az orvos megmutatja a páciensnek fogai digitális felvételét','Die Zahnärztin zeigt einem Patienten den digitalen Scan seiner Zähne','A dentist shows a patient the digital scan of his teeth'],a2:['Kezelés előtt, hiányzó első fog','Vor der Behandlung, fehlender Frontzahn','Before treatment, missing front tooth'],a3:['Kezelés után, pótolt első fog','Nach der Behandlung, ersetzter Frontzahn','After treatment, front tooth replaced'],a4:['Kezelés előtt, oldalnézet','Vor der Behandlung, Seitenansicht','Before treatment, side view'],a5:['Kezelés után, oldalnézet','Nach der Behandlung, Seitenansicht','After treatment, side view'],a6:['CT-felvétel készül egy páciensről','Eine Patientin bei der CT-Aufnahme','A patient having a CT scan']};
 // [sk, hu, de, en]
-const W={wk:['Po – Pi','H – P','Mo – Fr','Mon – Fri'],sa:['Sobota','Szombat','Samstag','Saturday'],su:['Nedeľa','Vasárnap','Sonntag','Sunday'],we:['So – Ne','Szo – V','Sa – So','Sat – Sun'],x:['zatvorené','zárva','geschlossen','closed'],map:['Navigovať','Útvonal','Route','Directions'],from:['od ','','ab ','from '],suf:['','-tól','',''],ins:['pre poistencov','biztosítottaknak','für Versicherte','insured'],dir:['priama platba','teljes ár','Selbstzahler','direct'],ask:['Cena na konzultácii','Ár a konzultáción','Preis bei der Beratung','Price at consultation'],all:['Všetko','Összes','Alle','All'],ph:['Hľadať, napr. korunka','Keresés, pl. korona','Suchen, z. B. Krone','Search, e.g. crown'],read:['Čítať článok','Cikk olvasása (szlovákul)','Artikel lesen (slowakisch)','Read article (in Slovak)'],date:['9. apríla 2025','2025. április 9.','9. April 2025','9 April 2025']};
+const W={open:['Teraz otvorené','Most nyitva','Jetzt geöffnet','Open now'],closed:['Teraz zatvorené','Most zárva','Jetzt geschlossen','Closed now'],wk:['Po – Pi','H – P','Mo – Fr','Mon – Fri'],sa:['Sobota','Szombat','Samstag','Saturday'],su:['Nedeľa','Vasárnap','Sonntag','Sunday'],we:['So – Ne','Szo – V','Sa – So','Sat – Sun'],x:['zatvorené','zárva','geschlossen','closed'],map:['Navigovať','Útvonal','Route','Directions'],from:['od ','','ab ','from '],suf:['','-tól','',''],ins:['pre poistencov','biztosítottaknak','für Versicherte','insured'],dir:['priama platba','teljes ár','Selbstzahler','direct'],ask:['Cena na konzultácii','Ár a konzultáción','Preis bei der Beratung','Price at consultation'],all:['Všetko','Összes','Alle','All'],ph:['Hľadať, napr. korunka','Keresés, pl. korona','Suchen, z. B. Krone','Search, e.g. crown'],read:['Čítať článok','Cikk olvasása (szlovákul)','Artikel lesen (slowakisch)','Read article (in Slovak)'],date:['9. apríla 2025','2025. április 9.','9. April 2025','9 April 2025']};
 const C=[
 {n:['Veľký Krtíš','Nagykürtös (Veľký Krtíš)'],a:'Nemocničná 1, 990 01',i:'krtis',h:[['wk','8:00 – 19:00','12345'],['we','10:00 – 14:00','60']]},
 {n:['Balog nad Ipľom','Ipolybalog (Balog nad Ipľom)'],a:'Hlavná 4/75, 991 11',i:'balog',h:[['wk','8:00 – 15:00','12345'],['sa','10:00 – 14:00','6'],['su','','0']]},
@@ -347,20 +360,25 @@ function list(){
     return `<tr class="g"${any&&(q||cat<0)?'':' hidden'}><td colspan="3">${g[l]}</td></tr>`+rs.map((r,i)=>`<tr${sh[i]?'':' hidden'}><td>${r.n[l]}</td><td>${eur(r.i)}</td><td>${eur(r.d)}</td></tr>`).join('')}).join('');
   $('#none').hidden=n>0;$$('#tabs button').forEach(b=>b.setAttribute('aria-pressed',!q&&+b.dataset.g==cat));
 }
+const IC={"check": ["M7 3c-2.5 0-4 2-4 4.5 0 3 1.2 4.6 1.8 7.5.5 2.6 1 6 2.6 6 1.4 0 1.6-3.4 2.1-5.2.3-1 .8-1.3 1.5-1.3s1.2.3 1.5 1.3c.5 1.8.7 5.2 2.1 5.2 1.6 0 2.1-3.4 2.6-6 .6-2.9 1.8-4.5 1.8-7.5C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3Z", "M9 10l2 2 4-4"], "spark": ["M7 3c-2.5 0-4 2-4 4.5 0 3 1.2 4.6 1.8 7.5.5 2.6 1 6 2.6 6 1.4 0 1.6-3.4 2.1-5.2.3-1 .8-1.3 1.5-1.3s1.2.3 1.5 1.3c.5 1.8.7 5.2 2.1 5.2 1.6 0 2.1-3.4 2.6-6 .6-2.9 1.8-4.5 1.8-7.5C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3Z", "M20 1.5v3M18.5 3h3", "M3.5 17.5v2M2.5 18.5h2"], "fill": ["M7 3c-2.5 0-4 2-4 4.5 0 3 1.2 4.6 1.8 7.5.5 2.6 1 6 2.6 6 1.4 0 1.6-3.4 2.1-5.2.3-1 .8-1.3 1.5-1.3s1.2.3 1.5 1.3c.5 1.8.7 5.2 2.1 5.2 1.6 0 2.1-3.4 2.6-6 .6-2.9 1.8-4.5 1.8-7.5C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3Z", "M9.5 8h5v3.5h-5z"], "root": ["M7 3c-2.5 0-4 2-4 4.5 0 3 1.2 4.6 1.8 7.5.5 2.6 1 6 2.6 6 1.4 0 1.6-3.4 2.1-5.2.3-1 .8-1.3 1.5-1.3s1.2.3 1.5 1.3c.5 1.8.7 5.2 2.1 5.2 1.6 0 2.1-3.4 2.6-6 .6-2.9 1.8-4.5 1.8-7.5C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3Z", "M10 10v7M14 10v7"], "crown": ["M3 18h18", "M4.5 18 3 8l5 4 4-7 4 7 5-4-1.5 10", "M12 14v.01"], "implant": ["M8 3h8l-1 3H9z", "M9 8h6", "M9.5 11h5", "M10 14h4", "M10.5 17h3", "M12 17v4"], "surg": ["M3 21l9-9", "M12 12l6.5-6.5a2.1 2.1 0 0 1 3 3L15 15", "M12 12l3 3"], "child": ["M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z", "M9.2 12h.01M14.8 12h.01", "M9.5 15c1.4 1.2 3.6 1.2 5 0", "M12 5c0-1.6 1-2.6 2.6-2.6"], "veneer": ["M6 4h12v11a6 6 0 0 1-12 0z", "M9 8.5h6", "M9 12h6"], "white": ["M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z", "M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"], "jewel": ["M6 4h12l3 5-9 12L3 9z", "M3 9h18", "M9 4l3 5 3-5", "M12 9v12"], "derm": ["M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z", "M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"], "pin": ["M12 21s7-6.3 7-11.5A7 7 0 0 0 5 9.5C5 14.7 12 21 12 21Z", "M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"], "cal": ["M4 6h16v15H4z", "M4 10h16", "M8 3v4M16 3v4", "M8 14h2M12 14h2M16 14h.01M8 17.5h2M12 17.5h2"], "cube": ["M12 2l9 5v10l-9 5-9-5V7z", "M3 7l9 5 9-5", "M12 12v10"], "card": ["M3 6h18v12H3z", "M3 10h18", "M7 15h4"], "scan": ["M4 8V5a1 1 0 0 1 1-1h3", "M16 4h3a1 1 0 0 1 1 1v3", "M20 16v3a1 1 0 0 1-1 1h-3", "M8 20H5a1 1 0 0 1-1-1v-3", "M6 12h12"], "laser": ["M4 20l8-8", "M14 10l2-2", "M18 6l3-3", "M15 3l.8 2", "M21 9l-2-.8", "M19 1.5l.3 2"], "drop": ["M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z", "M9 15a3 3 0 0 0 3 3"], "quote": ["M6 7h4v4c0 3-1.5 5-4 6", "M14 7h4v4c0 3-1.5 5-4 6"], "chat": ["M4 5h16v11H9l-5 4z", "M8 9.5h8M8 12.5h5"], "phone": ["M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"], "clock": ["M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z", "M12 7v5l3 2"]};
+const ic=(n,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n].map(d=>`<path pathLength="1" d="${d}"/>`).join('')}</svg>`;
+const TI=['check','spark','fill','root','crown','implant','surg','child','veneer','white','jewel','derm'],PI=['check','spark','root','fill','crown','surg'],QI=['check','spark','implant','chat'];
+const isOpen=c=>{const f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Bratislava',hour:'2-digit',minute:'2-digit',weekday:'short',hourCycle:'h23'}).formatToParts(new Date()),g=t=>f.find(x=>x.type==t).value,d=String(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday'))),m=+g('hour')*60+ +g('minute');
+ const h=c.h.find(x=>x[2].includes(d));if(!h||!h[1])return false;const [a,b]=h[1].split('–').map(x=>{const [H,M]=x.trim().split(':');return H*60+ +M});return m>=a&&m<b};
 function draw(){
   document.documentElement.lang=L[l];{const D=["Zubná ambulancia Milvus Dent vo Veľkom Krtíši, Balogu nad Ipľom, Dudinciach a Krupine. Prehliadky, dentálna hygiena, výplne, korunky, implantáty a chirurgia. Cenník a objednanie online.", "Milvus Dent fogászat Nagykürtösön, Ipolybalogon, Gyűgyön és Korponán. Szűrővizsgálat, szájhigiénia, tömés, korona, implantátum és szájsebészet. Árlista és online időpontfoglalás.", "Zahnarztpraxis Milvus Dent in Veľký Krtíš, Balog nad Ipľom, Dudince und Krupina, Slowakei. Vorsorge, Dentalhygiene, Füllungen, Kronen, Implantate und Oralchirurgie. Preise und Online-Termine.", "Milvus Dent dental practice in Veľký Krtíš, Balog nad Ipľom, Dudince and Krupina, Slovakia. Check-ups, hygiene, fillings, crowns, implants and oral surgery. Prices and online booking."];document.querySelector('meta[name=description]').content=D[l]}
   $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$$('[data-a]').forEach(e=>e.alt=t(e.dataset.a));$$('[data-e]').forEach(e=>e.textContent=from(+e.dataset.e));
   $$('a[href^="tel:"]:not([data-i])').forEach(e=>e.textContent=l?'+421\u00a0907\u00a0177\u00a0175':'0907\u00a0177\u00a0175');
   L.forEach((x,i)=>$('#l-'+x).setAttribute('aria-pressed',i==l));
   const d=day();
-  $('#tiles').innerHTML=S.map(s=>`<div class="tile ${s[4]||''}"><div><h3>${s[2][l]}</h3><p>${s[3][l]}</p>${s[4]?`<p class="pr">${s[0]==s[1]?from(s[0]):from(s[0])+`<small>${w('ins')}, ${w('dir')} ${from(s[1])}</small>`}</p>`:''}</div>${s[5]?`<img src="img/${s[5]}.jpg" loading="lazy" alt="">`:`<p class="pr">${s[0]==null?w('ask'):s[0]==s[1]?from(s[0]):from(s[0])+`<small>${w('ins')}, ${w('dir')} ${from(s[1])}</small>`}</p>`}</div>`).join('');
-  $('#clinics').innerHTML=C.map(c=>`<li><img src="img/${c.i}.jpg" loading="lazy" alt="Milvus Dent, ${c.n[0]}" style="object-position:${c.i=='krtis'?'8%':c.i=='balog'?'70%':'50%'} 50%"><div><h3>${l==1?c.n[1]:c.n[0]}</h3><p>${c.a}</p><table>${c.h.map(h=>`<tr${h[2].includes(d)?'':''}><td>${w(h[0])}</td><td>${h[1]||w('x')}</td></tr>`).join('')}</table><a class="more" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Milvus Dent, '+c.a+' '+c.n[0])}">${w('map')}</a></div></li>`).join('');
+  $('#tiles').innerHTML=S.map((s,ti)=>`<div class="tile ${s[4]||''}" data-draw data-rise style="--d:${(ti%3)*.08}s"><div><span class="bub">${ic(TI[ti])}</span><h3>${s[2][l]}</h3><p>${s[3][l]}</p>${s[4]?`<p class="pr">${s[0]==s[1]?from(s[0]):from(s[0])+`<small>${w('ins')}, ${w('dir')} ${from(s[1])}</small>`}</p>`:''}</div>${s[5]?`<img src="img/${s[5]}.jpg" loading="lazy" alt="">`:`<p class="pr">${s[0]==null?w('ask'):s[0]==s[1]?from(s[0]):from(s[0])+`<small>${w('ins')}, ${w('dir')} ${from(s[1])}</small>`}</p>`}</div>`).join('');
+  $('#clinics').innerHTML=C.map(c=>`<li><img src="img/${c.i}.jpg" loading="lazy" alt="Milvus Dent, ${c.n[0]}" style="object-position:${c.i=='krtis'?'8%':c.i=='balog'?'70%':'50%'} 50%"><div><span class="op ${isOpen(c)?'on':''}">${isOpen(c)?w('open'):w('closed')}</span><h3>${l==1?c.n[1]:c.n[0]}</h3><p>${c.a}</p><table>${c.h.map(h=>`<tr${h[2].includes(d)?'':''}><td>${w(h[0])}</td><td>${h[1]||w('x')}</td></tr>`).join('')}</table><a class="more" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Milvus Dent, '+c.a+' '+c.n[0])}">${w('map')}</a></div></li>`).join('');
   $('#qc').innerHTML=C.map((c,i)=>`<a href="#ambulancie" data-c="${i}">${l==1?c.n[1].split(' (')[0]:c.n[0]}</a>`).join('');
-  $('#reviews').innerHTML=R.map(r=>`<li><blockquote>„${esc(r[l])}“</blockquote><div><div class="st" aria-hidden="true">★★★★★</div><p>${esc(r[4])}</p></div></li>`).join('');
+  $('#reviews').innerHTML=R.map(r=>`<li data-draw><span class="bub q">${ic('quote')}</span><blockquote>„${esc(r[l])}“</blockquote><div><div class="st" aria-hidden="true">★★★★★</div><p>${esc(r[4])}</p></div></li>`).join('');
   $('#rP').textContent=l?T.rP[l-1]:sk.rP;
-  $('#faq').innerHTML=Q.map(g=>`<h3>${g[0][l]}</h3>`+g[1].map(x=>`<details><summary>${x[0][l]}</summary><p>${x[1][l]}</p></details>`).join('')).join('');
+  $('#faq').innerHTML=Q.map((g,gi)=>`<h3 data-draw><span class="bub">${ic(QI[gi])}</span>${g[0][l]}</h3>`+g[1].map(x=>`<details><summary>${x[0][l]}</summary><p>${x[1][l]}</p></details>`).join('')).join('');
   $('#posts').innerHTML=B.map(b=>`<a href="https://www.milvusdent.sk/${b[0]}/"><span>${w('date')}</span><h3>${b[1][l]}</h3><p>${b[2][l]}</p><i>${w('read')} ›</i></a>`).join('');
-  $('#tabs').innerHTML=groups.map((g,i)=>`<button data-g="${i}">${g[l]}</button>`).join('')+`<button data-g="-1">${w('all')}</button>`;
+  $('#tabs').innerHTML=groups.map((g,i)=>`<button data-g="${i}">${ic(PI[i],'ic ti')}${g[l]}</button>`).join('')+`<button data-g="-1">${w('all')}</button>`;
   $('#q').placeholder=w('ph');list();
 }
 L.forEach((x,i)=>$('#l-'+x).onclick=()=>{l=i;try{localStorage.setItem('milvus-lang',x)}catch(e){}draw()});
@@ -379,6 +397,14 @@ $('#fm').onsubmit=e=>{e.preventDefault();const f=e.target,v=n=>f.elements[n].val
 addEventListener('claude:export',e=>e.detail.setRows('#pl',rows.map(r=>({[t('p0')]:r.n[l],[t('p1')]:eur(r.i),[t('p2')]:eur(r.d)}))));
 let s=location.hash.slice(1);if(!L.includes(s))try{s=localStorage.getItem('milvus-lang')}catch(e){}
 l=Math.max(0,L.indexOf(s));draw();
+const mot=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(mot&&'IntersectionObserver' in window){document.documentElement.classList.add('ani');
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+ const watch=()=>document.querySelectorAll('[data-draw]:not(.in),[data-rise]:not(.in)').forEach(el=>io.observe(el));watch();
+ new MutationObserver(watch).observe(document.body,{childList:true,subtree:true});
+ const bo=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;bo.unobserve(e.target);const r=e.target.querySelector('input'),st=performance.now();
+  const k=t=>{const p=Math.min(1,(t-st)/1800),v=50+Math.sin(p*Math.PI*2)*18*(1-p);r.value=v;r.parentNode.style.setProperty('--x',v+'%');if(p<1)requestAnimationFrame(k)};requestAnimationFrame(k)}),{threshold:.6});
+ document.querySelectorAll('.cmp').forEach(c=>bo.observe(c))}
 }
 </script>
 <script>
